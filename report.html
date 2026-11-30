@@ -1,0 +1,410 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Weather Network Health Report</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        @page {
+            size: A4;
+            margin: 12mm;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: #243247;
+            background: #f1f5f9;
+            margin: 0;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .report {
+            max-width: 794px;
+            margin: 20px auto;
+            padding: 28px;
+            background: white;
+        }
+
+        header {
+            border-bottom: 3px solid #164e63;
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-size: 25px;
+            color: #164e63;
+            margin: 0;
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin: 4px 0;
+        }
+
+        h2 {
+            font-size: 15px;
+            color: #164e63;
+            margin: 18px 0 8px;
+        }
+
+        p {
+            margin: 5px 0;
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .metric {
+            background: #f8fafc;
+            border: 1px solid #dbe3eb;
+            border-radius: 6px;
+            padding: 12px;
+        }
+
+        .metric strong {
+            display: block;
+            font-size: 23px;
+            color: #164e63;
+        }
+
+        .metric span {
+            font-size: 11px;
+            color: #64748b;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11px;
+        }
+
+        th {
+            background: #164e63;
+            color: white;
+            text-align: left;
+            padding: 8px;
+        }
+
+        td {
+            padding: 7px;
+            border-bottom: 1px solid #dbe3eb;
+            vertical-align: top;
+        }
+
+        tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        .keep {
+            color: #15803d;
+            font-weight: bold;
+        }
+
+        .exclude {
+            color: #b91c1c;
+            font-weight: bold;
+        }
+
+        .correct {
+            color: #a16207;
+            font-weight: bold;
+        }
+
+        .recommendation {
+            border-left: 4px solid #164e63;
+            background: #f8fafc;
+            padding: 12px;
+        }
+
+        footer {
+            margin-top: 16px;
+            padding-top: 8px;
+            border-top: 1px solid #dbe3eb;
+            color: #64748b;
+            font-size: 10px;
+        }
+
+        @media print {
+
+            body {
+                background: white;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .report {
+                margin: 0;
+                padding: 0;
+                max-width: none;
+            }
+
+            table, .recommendation, .metrics {
+                break-inside: avoid;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<main class="report">
+
+    <header>
+
+        <h1>Weather Network Health Report</h1>
+
+        <p class="subtitle">
+            Spring Climate Data Quality Assessment
+        </p>
+
+        <p class="subtitle">
+            1 March – 11 April 2025 | All times in UTC
+        </p>
+
+    </header>
+
+
+    <section class="metrics">
+
+        <div class="metric">
+            <strong>8</strong>
+            <span>Stations reviewed</span>
+        </div>
+
+        <div class="metric">
+            <strong>48,314</strong>
+            <span>Weather records</span>
+        </div>
+
+        <div class="metric">
+            <strong>41</strong>
+            <span>Flagged intervals</span>
+        </div>
+
+        <div class="metric">
+            <strong>7</strong>
+            <span>Stations with flags</span>
+        </div>
+
+    </section>
+
+
+    <h2>1. Overall Network Condition</h2>
+
+    <p>
+        The weather network contains useful data for the
+        spring climate summary. However, several stations
+        have sensor errors, incorrect recording times,
+        repeated records or missing measurements.
+        Most unaffected readings can still be used.
+        The identified problems should be corrected or
+        excluded before preparing the climate summary.
+    </p>
+
+
+    <h2>2. Station-wise Findings</h2>
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Station</th>
+                <th>Problem Found</th>
+                <th>Recommended Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            <tr>
+                <td><strong>S01</strong></td>
+                <td>
+                    No major fault detected. Low temperatures
+                    and pressure are consistent with a
+                    high-altitude station.
+                </td>
+                <td class="keep">
+                    Keep readings
+                </td>
+            </tr>
+
+            <tr>
+                <td><strong>S02</strong></td>
+                <td>
+                    Pressure increased by approximately
+                    5.9 hPa relative to other stations
+                    after maintenance.
+                </td>
+                <td class="exclude">
+                    Exclude affected pressure readings
+                    until calibration is checked.
+                </td>
+            </tr>
+
+            <tr>
+                <td><strong>S03</strong></td>
+                <td>
+                    Temperature remained at 6.5°C for
+                    481 consecutive readings. Four sudden
+                    temperature errors were also detected.
+                </td>
+                <td class="exclude">
+                    Exclude affected temperature readings.
+                </td>
+            </tr>
+
+            <tr>
+                <td><strong>S04</strong></td>
+                <td>
+                    Unusual rainfall readings appeared
+                    on the day the rain gauge was cleaned.
+                    Trapped water may have been released.
+                </td>
+                <td class="exclude">
+                    Exclude suspicious rainfall readings.
+                </td>
+            </tr>
+
+            <tr>
+                <td><strong>S05</strong></td>
+                <td>
+                    451 humidity readings exceeded 100%.
+                    The listed station location also differs
+                    from GPS readings by approximately 20 km.
+                </td>
+                <td>
+                    <span class="exclude">
+                        Exclude invalid humidity.
+                    </span>
+                    <br>
+                    <span class="correct">
+                        Correct coordinates.
+                    </span>
+                </td>
+            </tr>
+
+            <tr>
+                <td><strong>S06</strong></td>
+                <td>
+                    The recording clock shifted by six hours,
+                    causing incorrect and overlapping
+                    timestamps.
+                </td>
+                <td class="correct">
+                    Correct affected timestamps using
+                    GPS evidence.
+                </td>
+            </tr>
+
+            <tr>
+                <td><strong>S07</strong></td>
+                <td>
+                    Wind speed changed significantly
+                    compared with other stations after
+                    the sensor was repaired.
+                </td>
+                <td class="exclude">
+                    Exclude affected wind speeds until
+                    calibration is confirmed.
+                </td>
+            </tr>
+
+            <tr>
+                <td><strong>S08</strong></td>
+                <td>
+                    214 expected readings are missing
+                    and 144 records were repeated.
+                </td>
+                <td>
+                    <span class="correct">
+                        Remove repeated records.
+                    </span>
+                    <br>
+                    <span class="exclude">
+                        Leave missing readings unavailable.
+                    </span>
+                </td>
+            </tr>
+
+        </tbody>
+
+    </table>
+
+
+    <h2>3. Technician Visit Recommendation</h2>
+
+    <div class="recommendation">
+
+        <p>
+            <strong>Priority station:</strong>
+            [Enter your selected station]
+        </p>
+
+        <p>
+            <strong>First inspection:</strong>
+            [Enter what the technician should check first]
+        </p>
+
+        <p>
+            <strong>Reason:</strong>
+            [Explain why this visit is more important
+            than visiting another station]
+        </p>
+
+    </div>
+
+
+    <h2>4. Recommendations for the Climate Summary</h2>
+
+    <p>
+        Use unaffected measurements, remove repeated
+        records, correct confirmed recording-time and
+        location errors, and exclude unreliable sensor
+        readings. Do not replace missing measurements
+        with guessed values.
+    </p>
+
+
+    <h2>5. Remaining Uncertainty</h2>
+
+    <p>
+        Pressure and wind speed calibration changes
+        require further confirmation. The unusual
+        rainfall readings may be related to gauge
+        cleaning, but genuine local rainfall cannot
+        be completely ruled out.
+    </p>
+
+
+    <footer>
+
+        Prepared by: Ansh Tarang Shah |
+        Weather Data Quality Assessment |
+        Supporting evidence: flags.csv
+
+    </footer>
+
+</main>
+
+</body>
+
+</html>
