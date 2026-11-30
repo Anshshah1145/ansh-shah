@@ -210,9 +210,22 @@ AI tools were used to assist with understanding the assignment, developing the c
 
 AI conversation records are included in the ai_logs directory.
 
+
+## Video
+Name: Ansh Tarang Shah
+Email: atshah12318@gmail.com
+Video: https://drive.google.com/file/d/1Ze0V8noVv-If2FpVNVatb5a6xA0S-5DX/view?usp=sharing
+Run: python checker.py data
+
+
+
+
+
+
 ## Author
 
 Ansh Tarang Shah
 
 Master of Computer Applications (MCA)
 MIT World Peace University, Pune
+
